@@ -3,17 +3,37 @@ const resize = document.querySelector("#resize");
 
 function createGrid(squareperside){
     container.innerHTML = "";
-    container.style.gridTemplateColumns = 'repeat(${squareperside}, 1fr)';
-    container.style.gridTemplateRows = 'repeat(${squareperside}, 1fr)'
+    container.style.gridTemplateColumns = `repeat(${squareperside}, 1fr)`;
+    container.style.gridTemplateRows = `repeat(${squareperside}, 1fr)`;
 
     for(let i=0; i<squareperside*squareperside; i++){
-        const square = document.querySelector('div');
+        const square = document.createElement('div');
         square.classList.add('square');
         square.dataset.darkness = 0;
 
-        square.addEventListeners('mouseover', ()=>{
-            
-        })
+        square.addEventListener('mouseover', ()=>{
+            let darkness = Number(square.dataset.darkness);
+
+            if(darkness === 0){
+                const {r,g,b} = getRandomColor();
+                square.dataset.r = r;
+                square.dataset.g = g;
+                square.dataset.b = b;
+            }
+
+            if(darkness < 10){
+                darkness++;
+                square.dataset.darkness = darkness;
+
+                const r = square.dataset.r;
+                const g = square.dataset.g;
+                const b = square.dataset.b;
+
+                const shade = 1-(darkness*0.1);
+                square.style.backgroundColor = `rgb(${r*shade}, ${g*shade}, ${b*shade})`;
+            }
+        });
+        container.appendChild(square);
     }
 }
 
